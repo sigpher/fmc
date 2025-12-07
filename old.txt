@@ -1,0 +1,27 @@
+use reqwest::{ClientBuilder, StatusCode, Url, header, redirect::Policy};
+use scraper::{Html, Selector};
+use serde::Deserialize;
+use std::{fs::File, io::Write, time::Duration};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0";
+    let base_url = "https://down.foodmate.net/special/standard/42.html";
+    let client = reqwest::Client::builder()
+        .redirect(Policy::limited(2))
+        .timeout(Duration::from_millis(10000))
+        .connect_timeout(Duration::from_millis(5000))
+        .user_agent(user_agent)
+        .referer(true)
+        .cookie_store(true)
+        .build()
+        .unwrap();
+    let resp = client
+        .get(url)
+        // .header("referer", "https://scrape.center/")
+        .basic_auth("admin", Some("admin"))
+        // .json(&params)
+        .send()
+        .await?;
+    Ok(())
+}

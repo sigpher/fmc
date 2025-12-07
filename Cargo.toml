@@ -1,0 +1,17 @@
+[package]
+name = "fmc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "*", features = ["derive"] }
+serde_json = "*"
+scraper = "*"
+reqwest = { version = "*", features = ["json", "cookies"] }
+tokio = { version = "*", features = ["full"] }
+tracing = "*"
+tracing-subscriber = "*"
+sqlx = { version = "*", features = ["runtime-tokio-native-tls", "sqlite"] }
+config = "*"
+chrono = "*"
+futures = "*"
